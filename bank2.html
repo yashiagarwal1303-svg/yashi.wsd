@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Management System</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  background: #eef1f5;
+}
+.sidebar {
+  width: 230px;
+  background: #1f2d3d;
+  color: white;
+  height: 100vh;
+  padding-top: 20px;
+  position: fixed;
+}
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 22px;
+}
+.sidebar .item {
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.sidebar .item:hover {
+  background: #2a3b4d;
+}
+.content {
+  margin-left: 230px;
+  padding: 30px;
+  width: calc(100% - 230px);
+  transition: 0.3s ease-in-out;
+}
+.page {
+  display: none;
+  animation: fadeIn 0.4s;
+}
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>BMS Portal</h2>
+  <div class="item" onclick="openPage('home')">Home</div>
+  <div class="item" onclick="openPage('auth')">User Authentication</div>
+  <div class="item" onclick="openPage('account')">Account</div>
+  <div class="item" onclick="openPage('net')">Net Banking</div>
+  <div class="item" onclick="openPage('report')">Report & Statement</div>
+  <div class="item" onclick="openPage('loan')">Loan</div>
+  <div class="item" onclick="openPage('admin')">Admin Control</div>
+  <div class="item" onclick="openPage('help')">Help & Support</div>
+</div>
+
+<div class="content">
+
+<div id="home" class="page" style="display:block;">
+  <div class="card">
+    <h2>Welcome to Bank Management System</h2>
+    <p>Select any module from the left menu.</p>
+  </div>
+</div>
+
+<div id="auth" class="page">
+  <div class="card">
+    <h2>User Authentication</h2>
+    <p>Handles login, signup, OTP, and password recovery.</p>
+  </div>
+</div>
+
+<div id="account" class="page">
+  <div class="card">
+    <h2>Account Module</h2>
+    <p>Manage account details, KYC, and customer profile.</p>
+  </div>
+</div>
+
+<div id="net" class="page">
+  <div class="card">
+    <h2>Net Banking</h2>
+    <p>Balance check, money transfers, and beneficiaries.</p>
+  </div>
+</div>
+
+<div id="report" class="page">
+  <div class="card">
+    <h2>Report & Statement</h2>
+    <p>Transaction history and downloadable statements.</p>
+  </div>
+</div>
+
+<div id="loan" class="page">
+  <div class="card">
+    <h2>Loan Module</h2>
+    <p>Loan application, EMI calculator, and loan status.</p>
+  </div>
+</div>
+
+<div id="admin" class="page">
+  <div class="card">
+    <h2>Admin Control</h2>
+    <p>User management and security settings.</p>
+  </div>
+</div>
+
+<div id="help" class="page">
+  <div class="card">
+    <h2>Help & Support</h2>
+    <p>FAQ, customer support, chatbot, and feedback.</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+function openPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+</script>
+
+</body>
+</html>
